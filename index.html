@@ -283,24 +283,13 @@ footer a{color:var(--mar)}
   <div class="eyebrow">O produto</div>
   <h2 class="reveal">Um prédio boutique, do lobby galeria ao rooftop</h2>
   <p class="lead">Projeto da ARKT Inc, com fachada, arquitetura e interiores assinados por Pedro Coimbra. São só 17 unidades, todas de frente, com um lobby galeria de arte, academia BOOM Fit Club e um rooftop com piscina com prainha, solarium, lounges, bar gourmet, sauna e lavanderia.</p>
-  <div class="gallery">
-    <figure class="g-a"><img src="studio-502-quarto.jpg" alt="Quarto do studio com cama de casal e painel de madeira" loading="lazy"><figcaption>Studio</figcaption></figure>
-    <figure class="g-b"><img src="rooftop-piscina.jpg" alt="Piscina do rooftop com espreguiçadeiras e jardim" loading="lazy"><figcaption>Rooftop · piscina</figcaption></figure>
-    <figure class="g-c"><img src="lobby-galeria.jpg" alt="Lobby galeria com quadros na parede" loading="lazy"><figcaption>Lobby galeria</figcaption></figure>
-    <figure class="g-d"><img src="academia-boom.jpg" alt="Academia BOOM Fit Club" loading="lazy"><figcaption>Academia</figcaption></figure>
-    <figure class="g-e"><img src="studio-3.jpg" alt="Sala do studio com sofá e cozinha integrada" loading="lazy"><figcaption>Studio · living</figcaption></figure>
-    <figure class="g-f"><img src="rooftop-bar.jpg" alt="Bar gourmet do rooftop com mesas" loading="lazy"><figcaption>Rooftop · bar gourmet</figcaption></figure>
-    <figure class="g-g"><img src="varanda-gourmet.jpg" alt="Varanda com bancada gourmet" loading="lazy"><figcaption>Varanda</figcaption></figure>
-    <figure class="g-h"><img src="studio-6.jpg" alt="Studio com estar, painel de madeira e varanda" loading="lazy"><figcaption>Studio</figcaption></figure>
-    <figure class="g-i"><img src="rooftop-lounge.jpg" alt="Lounges do rooftop" loading="lazy"><figcaption>Rooftop · lounges</figcaption></figure>
-  </div>
   <div class="facts">
     <div><b>17</b><span>unidades, todas de frente</span></div>
     <div><b>35 a 39 m²</b><span>13 studios, a tipologia principal do projeto</span></div>
     <div><b>75,30 m²</b><span>4 double studios</span></div>
     <div><b>Rooftop</b><span>piscina com prainha, bar gourmet, sauna e lavanderia</span></div>
   </div>
-  <p class="note">Fonte: book oficial do MO.dO Ipanema (ARKT Inc). Perspectivas ilustrativas.</p>
+  <p class="note">Fonte: book oficial do MO.dO Ipanema (ARKT Inc).</p>
 </div></section>
 
 <section class="arc" style="padding-top:0" id="airbnb"><div class="wrap">
@@ -357,7 +346,7 @@ footer a{color:var(--mar)}
 <section style="padding-top:0" id="unidades"><div class="wrap">
   <div class="eyebrow">As duas tipologias</div>
   <h2 class="reveal">Resultado do studio e do double studio no cenário Base</h2>
-  <p class="lead">Média entre anos com e sem Rock in Rio, com gestora profissional, antes do Imposto de Renda. O investimento total soma o preço, ITBI e cartório e a montagem completa da unidade. Imagens ilustrativas.</p>
+  <p class="lead">Média entre anos com e sem Rock in Rio, com gestora profissional, antes do Imposto de Renda. O investimento total soma o preço, ITBI e cartório e a montagem completa da unidade.</p>
   <div class="seg" id="segGestU" role="group" aria-label="Gestão" style="margin-top:22px"></div>
   <div class="units" id="units"></div>
 </div></section>
@@ -483,8 +472,8 @@ const GEST = {
 };
 const MANUT = .04, LIMPEZA = 170, ESTADIA = 4, AQUIS = .038, IR = .275;
 const UNID = {
-  s29: { nome:"Studio 35,02 m²", curto:"35 m²", preco:1225700, fator:1.00, condo:840, iptu:330, contas:400, mobilia:65000, alug:4300, img:"studio-7.jpg" },
-  s44: { nome:"Double studio 75,30 m²", curto:"75 m²", preco:2635500, fator:1.55, condo:1800, iptu:710, contas:570, mobilia:120000, alug:9200, limp:250, img:"studio-501-sala.jpg" },
+  s29: { nome:"Studio 35,02 m²", curto:"35 m²", preco:1225700, fator:1.00, condo:840, iptu:330, contas:400, mobilia:65000, alug:4300 },
+  s44: { nome:"Double studio 75,30 m²", curto:"75 m²", preco:2635500, fator:1.55, condo:1800, iptu:710, contas:570, mobilia:120000, alug:9200, limp:250 },
 };
 const ADM_TRAD = .08; // imobiliária no aluguel tradicional
 const tradLiq = u => u.alug * (1 - ADM_TRAD);
@@ -661,7 +650,7 @@ segFill("segGestU", Object.entries(GEST).map(([k, g]) => [k, g.nome]), gU);
 function renderUnits() {
   const g = GEST[gU];
   $("units").innerHTML = Object.values(UNID).map(u => { const r = calc(CEN.Base, "media", g, null, u);
-    return `<article class="unit"><img src="${u.img}" alt="Interior do ${u.nome}"><div class="in">
+    return `<article class="unit"><div class="in">
       <h3>${u.nome}</h3>
       <div><div class="note" style="margin:0">Líquido por mês, antes do IR</div><div class="big">${brl(r.mesLiq)}</div></div>
       <div class="row"><span>Receita bruta por mês</span><b>${brl(r.mesBruto)}</b></div>
